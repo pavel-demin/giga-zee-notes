@@ -100,7 +100,7 @@ cell pavel-demin:user:port_slicer slice_3 {
 
 # Create util_ds_buf
 cell xilinx.com:ip:util_ds_buf buf_0 {
-  C_SIZE 66
+  C_SIZE 67
   C_BUF_TYPE IBUFDS
 } {
   IBUF_DS_P data_p_i
@@ -121,7 +121,7 @@ for {set i 0} {$i <= 3} {incr i} {
   }
 
   cell pavel-demin:user:port_slicer data_slice_$i {
-    DIN_WIDTH 65 DIN_FROM [expr 16 * $i + 15] DIN_TO [expr 16 * $i]
+    DIN_WIDTH 66 DIN_FROM [expr 16 * $i + 15] DIN_TO [expr 16 * $i]
   } {
     din edge_0/dout
   }
@@ -140,7 +140,7 @@ for {set i 0} {$i <= 3} {incr i} {
 
 # Create xlslice
 cell pavel-demin:user:port_slicer data_slice_4 {
-  DIN_WIDTH 65 DIN_FROM 64 DIN_TO 64
+  DIN_WIDTH 66 DIN_FROM 65 DIN_TO 64
 } {
   din edge_0/dout
 }
@@ -148,7 +148,7 @@ cell pavel-demin:user:port_slicer data_slice_4 {
 # Create c_shift_ram
 cell xilinx.com:ip:c_shift_ram delay_4 {
   WIDTH.VALUE_SRC USER
-  WIDTH 1
+  WIDTH 2
   DEPTH 1
 } {
   D data_slice_4/dout
@@ -162,7 +162,7 @@ cell xilinx.com:ip:xlconcat concat_0 {
   IN1_WIDTH 16
   IN2_WIDTH 16
   IN3_WIDTH 16
-  IN4_WIDTH 1
+  IN4_WIDTH 2
 } {
   In0 delay_0/Q
   In1 delay_1/Q
@@ -174,7 +174,6 @@ cell xilinx.com:ip:xlconcat concat_0 {
 # Create axis_trigger
 cell pavel-demin:user:axis_trigger trg_0 {} {
   din concat_0/dout
-  test test_o
   aclk ps_0/FCLK_CLK0
   aresetn slice_1/Dout
 }

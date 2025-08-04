@@ -32,13 +32,6 @@ set_property DRIVE 4 [get_ports {led_o[*]}]
 set_property PACKAGE_PIN R7 [get_ports {led_o[0]}]
 set_property PACKAGE_PIN U7 [get_ports {led_o[1]}]
 
-### TEST
-
-set_property IOSTANDARD LVCMOS25 [get_ports {test_o[*]}]
-
-set_property PACKAGE_PIN AB1 [get_ports {test_o[0]}]
-set_property PACKAGE_PIN AB2 [get_ports {test_o[1]}]
-
 ### DATA
 
 set_property IOSTANDARD LVDS_25 [get_ports {data_n_i[*]}]
@@ -239,8 +232,11 @@ set_property PACKAGE_PIN AB5 [get_ports {data_p_i[62]}]
 set_property PACKAGE_PIN V4 [get_ports {data_n_i[63]}]
 set_property PACKAGE_PIN V5 [get_ports {data_p_i[63]}]
 
-set_property PACKAGE_PIN J22 [get_ports {data_n_i[64]}]
-set_property PACKAGE_PIN J21 [get_ports {data_p_i[64]}]
+set_property PACKAGE_PIN AB1 [get_ports {data_n_i[64]}]
+set_property PACKAGE_PIN AB2 [get_ports {data_p_i[64]}]
 
-set_property PACKAGE_PIN C22 [get_ports {data_n_i[65]}]
-set_property PACKAGE_PIN D22 [get_ports {data_p_i[65]}]
+set_property PACKAGE_PIN J22 [get_ports {data_n_i[65]}]
+set_property PACKAGE_PIN J21 [get_ports {data_p_i[65]}]
+
+set_property PACKAGE_PIN C22 [get_ports {data_n_i[66]}]
+set_property PACKAGE_PIN D22 [get_ports {data_p_i[66]}]
