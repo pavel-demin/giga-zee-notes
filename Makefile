@@ -16,7 +16,7 @@ XSCT = xsct
 RM = rm -rf
 
 INITRAMFS_TAG = 3.22
-LINUX_TAG = 6.12
+LINUX_TAG = 6.18
 DTREE_TAG = xilinx_v2025.2
 
 INITRAMFS_DIR = tmp/initramfs-$(INITRAMFS_TAG)
@@ -27,7 +27,7 @@ LINUX_TAR = tmp/linux-$(LINUX_TAG).tar.xz
 DTREE_TAR = tmp/device-tree-xlnx-$(DTREE_TAG).tar.gz
 
 INITRAMFS_URL = https://dl-cdn.alpinelinux.org/alpine/v$(INITRAMFS_TAG)/releases/armv7/netboot/initramfs-lts
-LINUX_URL = https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-$(LINUX_TAG).29.tar.xz
+LINUX_URL = https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-$(LINUX_TAG).71.tar.xz
 DTREE_URL = https://github.com/Xilinx/device-tree-xlnx/archive/$(DTREE_TAG).tar.gz
 
 SSBL_URL = https://github.com/pavel-demin/ssbl/releases/latest/download/ssbl.elf
