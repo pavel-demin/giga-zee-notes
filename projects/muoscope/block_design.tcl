@@ -56,7 +56,7 @@ cell xilinx.com:ip:c_counter_binary cntr_0 {
 }
 
 # Create xlslice
-cell pavel-demin:user:port_slicer slice_0 {
+cell port_slicer slice_0 {
   DIN_WIDTH 32 DIN_FROM 26 DIN_TO 26
 } {
   Din cntr_0/Q
@@ -66,7 +66,7 @@ cell pavel-demin:user:port_slicer slice_0 {
 # HUB
 
 # Create axi_hub
-cell pavel-demin:user:axi_hub hub_0 {
+cell axi_hub hub_0 {
   CFG_DATA_WIDTH 64
   STS_DATA_WIDTH 32
 } {
@@ -76,21 +76,21 @@ cell pavel-demin:user:axi_hub hub_0 {
 }
 
 # Create xlslice
-cell pavel-demin:user:port_slicer slice_1 {
+cell port_slicer slice_1 {
   DIN_WIDTH 64 DIN_FROM 0 DIN_TO 0
 } {
   Din hub_0/cfg_data
 }
 
 # Create xlslice
-cell pavel-demin:user:port_slicer slice_2 {
+cell port_slicer slice_2 {
   DIN_WIDTH 64 DIN_FROM 1 DIN_TO 1
 } {
   Din hub_0/cfg_data
 }
 
 # Create xlslice
-cell pavel-demin:user:port_slicer slice_3 {
+cell port_slicer slice_3 {
   DIN_WIDTH 64 DIN_FROM 23 DIN_TO 16
 } {
   Din hub_0/cfg_data
@@ -108,19 +108,19 @@ cell xilinx.com:ip:util_ds_buf buf_0 {
 }
 
 # Create edge_detector
-cell pavel-demin:user:edge_detector edge_0 {} {
+cell edge_detector edge_0 {} {
   din buf_0/IBUF_OUT
   aclk ps_0/FCLK_CLK0
 }
 
 for {set i 0} {$i <= 3} {incr i} {
-  cell pavel-demin:user:port_slicer slice_[expr $i + 4] {
+  cell port_slicer slice_[expr $i + 4] {
     DIN_WIDTH 64 DIN_FROM [expr 8 * $i + 39] DIN_TO [expr 8 * $i + 32]
   } {
     Din hub_0/cfg_data
   }
 
-  cell pavel-demin:user:port_slicer data_slice_$i {
+  cell port_slicer data_slice_$i {
     DIN_WIDTH 66 DIN_FROM [expr 16 * $i + 15] DIN_TO [expr 16 * $i]
   } {
     din edge_0/dout
@@ -139,7 +139,7 @@ for {set i 0} {$i <= 3} {incr i} {
 }
 
 # Create xlslice
-cell pavel-demin:user:port_slicer data_slice_4 {
+cell port_slicer data_slice_4 {
   DIN_WIDTH 66 DIN_FROM 65 DIN_TO 64
 } {
   din edge_0/dout
@@ -172,14 +172,14 @@ cell xilinx.com:ip:xlconcat concat_0 {
 }
 
 # Create axis_trigger
-cell pavel-demin:user:axis_trigger trg_0 {} {
+cell axis_trigger trg_0 {} {
   din concat_0/dout
   aclk ps_0/FCLK_CLK0
   aresetn slice_1/Dout
 }
 
 # Create axis_window
-cell pavel-demin:user:axis_window win_0 {} {
+cell axis_window win_0 {} {
   cfg slice_3/Dout
   S_AXIS trg_0/M_AXIS
   aclk ps_0/FCLK_CLK0
@@ -187,7 +187,7 @@ cell pavel-demin:user:axis_window win_0 {} {
 }
 
 # Create axis_fifo
-cell pavel-demin:user:axis_fifo fifo_0 {
+cell axis_fifo fifo_0 {
   S_AXIS_TDATA_WIDTH 128
   M_AXIS_TDATA_WIDTH 32
   WRITE_DEPTH 8192
